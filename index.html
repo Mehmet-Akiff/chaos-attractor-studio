@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chaos Attractor Studio · RK4 &amp; Lyapunov Lab</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cpath d='M16 40 C12 22, 28 14, 32 32 C36 50, 52 42, 48 24 C45 13, 33 17, 32 32' fill='none' stroke='%2322d3ee' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23a855f7'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app" class="studio-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-badge">RK4 · 60 FPS</span>
+          <div>
+            <h1>Chaos Attractor Studio</h1>
+            <p class="subtitle">Strange Attractors, Butterfly Twin Divergence &amp; Benettin Lyapunov Lab</p>
+          </div>
+        </div>
+        <div class="preset-tabs" role="tablist" aria-label="Dynamical systems">
+          <button class="tab active" data-system="lorenz">Lorenz</button>
+          <button class="tab" data-system="rossler">Rössler</button>
+          <button class="tab" data-system="aizawa">Aizawa</button>
+          <button class="tab" data-system="double_pendulum">Double Pendulum</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="viewport-card">
+          <div class="viewport-header">
+            <div>
+              <h2 id="system-title">Lorenz Attractor</h2>
+              <p id="system-subtitle" class="muted">Atmospheric Convection Chaos (1963)</p>
+            </div>
+            <div class="legend">
+              <span class="pill pill-cyan"><i></i>Trajectory A (y₀)</span>
+              <span class="pill pill-rose"><i></i>Butterfly Twin B (y₀ + 10⁻⁶)</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="viewport-canvas"></canvas>
+          </div>
+
+          <div id="equations-bar" class="equations-bar"></div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Simulation Controls</h3>
+              <span id="sim-status" class="status-dot running">RUNNING</span>
+            </div>
+
+            <div class="btn-row">
+              <button id="btn-toggle" class="btn primary">Pause</button>
+              <button id="btn-reset" class="btn">Reset System</button>
+              <button id="btn-reseed-twin" class="btn accent">Re-Seed δ₀</button>
+            </div>
+
+            <div class="toggles-row">
+              <label class="toggle">
+                <input id="chk-twin" type="checkbox" checked />
+                <span>Show Butterfly Twin</span>
+              </label>
+              <label class="toggle">
+                <input id="chk-orbit" type="checkbox" checked />
+                <span>Auto-Orbit</span>
+              </label>
+              <button id="btn-cam-reset" class="btn small">Reset View</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Integration Speed</span>
+                <strong id="val-speed">1.0×</strong>
+              </div>
+              <input id="slider-speed" type="range" min="0.25" max="3" step="0.25" value="1" />
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>System Parameters</h3>
+              <button id="btn-defaults" class="btn small">Defaults</button>
+            </div>
+            <div id="params-container" class="params-grid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Lyapunov &amp; Butterfly Telemetry</h3>
+              <span class="muted mono">δ₀ = 1.00e-6</span>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric">
+                <span class="metric-label">Sim Time t</span>
+                <span id="met-time" class="metric-val">0.00 s</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Separation δ(t)</span>
+                <span id="met-delta" class="metric-val cyan">1.00e-6</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">ln(δ(t) / δ₀)</span>
+                <span id="met-ln" class="metric-val violet">0.00</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Benettin λ_max</span>
+                <span id="met-lambda" class="metric-val emerald">0.000 s⁻¹</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Phase Speed ‖f‖</span>
+                <span id="met-speed" class="metric-val">0.00</span>
+              </div>
+              <div class="metric" id="metric-energy-box" style="display: none;">
+                <span class="metric-label">Energy Drift |ΔE/E₀|</span>
+                <span id="met-energy" class="metric-val emerald">0.00e+0</span>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <canvas id="lyapunov-canvas"></canvas>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
